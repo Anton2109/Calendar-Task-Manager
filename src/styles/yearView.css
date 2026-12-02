@@ -1,0 +1,64 @@
+.year-view {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+
+.mini-month {
+  background: rgba(15, 15, 35, 0.85);
+  border: 1px solid rgba(60, 60, 90, 0.4);
+  border-radius: 8px;
+  padding: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.mini-month h4 {
+  margin: 0 0 8px;
+  font-family: "Orbitron", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.mini-wd {
+  font-size: 11px;
+  color: #555;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mini-day {
+  aspect-ratio: 1;
+  border: none;
+  background: transparent;
+  color: #777;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  transition: 0.2s;
+}
+
+.mini-day:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mini-day.dimmed {
+  color: #333;
+}
+
+.mini-day.selected {
+  background: #ff2a55;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 42, 85, 0.5);
+}

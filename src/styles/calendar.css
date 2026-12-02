@@ -1,0 +1,92 @@
+.calendar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.calendar header button {
+  padding: 8px 16px;
+  background: rgba(0, 243, 255, 0.1);
+  color: #00f3ff;
+  cursor: pointer;
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.2s;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.calendar header button:hover {
+  background: rgba(0, 243, 255, 0.25);
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.4);
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekdays {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.grid {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+
+.day-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 68px;
+  border: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: #ccc;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px;
+  text-align: left;
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.day-cell:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.day-cell.dimmed {
+  color: #444;
+  filter: brightness(0.6);
+}
+
+.day-cell.selected {
+  background: #ff2a55;
+  color: #fff;
+  border: 1px solid #ff4a75;
+  box-shadow: 0 0 16px rgba(255, 42, 85, 0.5);
+}
+
+.day-cell.selected:hover {
+  box-shadow: 0 0 24px rgba(255, 42, 85, 0.7);
+}
+
+.day-cell:active {
+  transform: scale(0.98);
+}
