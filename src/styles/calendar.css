@@ -90,3 +90,19 @@
 .day-cell:active {
   transform: scale(0.98);
 }
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #00f3ff;
+  color: #050510;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+}

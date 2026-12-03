@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { format, addYears } from "date-fns";
-import Calendar from "./components/calendar";
-import YearView from "./components/yearView";
-import './styles/App.css';
+import Calendar from "./components/Calendar";
+import YearView from "./components/YearView";
+import TaskPanel from "./components/TaskPanel";
+import { useTasks } from "./hooks/useTasks";
+import "./styles/App.css";
 
 type View = "month" | "year";
 
@@ -11,7 +13,10 @@ export default function App() {
   const [selectedKey, setSelectedKey] = useState(
     format(new Date(), "yyyy-MM-dd"),
   );
+  const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
 
+  const { tasks, addTask, toggleTask, removeTask } = useTasks();
+  const dayTasks = tasks.filter((t) => t.date === selectedKey);
   const year = Number(selectedKey.slice(0, 4));
 
   return (
@@ -59,7 +64,11 @@ export default function App() {
 
       <main className="view-container">
         {view === "month" ? (
-          <Calendar selectedKey={selectedKey} onSelect={setSelectedKey} />
+          <Calendar
+            selectedKey={selectedKey}
+            onSelect={setSelectedKey}
+            tasks={tasks}
+          />
         ) : (
           <YearView
             year={year}
@@ -67,6 +76,16 @@ export default function App() {
             onSelect={setSelectedKey}
           />
         )}
+
+        <TaskPanel
+          date={selectedKey}
+          tasks={dayTasks}
+          onAdd={addTask}
+          onToggle={toggleTask}
+          onRemove={removeTask}
+          isCollapsed={isPanelCollapsed}
+          onToggleCollapse={() => setIsPanelCollapsed((prev) => !prev)}
+        />
       </main>
     </div>
   );

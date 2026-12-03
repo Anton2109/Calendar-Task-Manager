@@ -1,9 +1,20 @@
-import { format, setMonth, startOfYear } from "date-fns";
-import { ru } from "date-fns/locale";
 import { getMonthGrid } from "../utils/calendar";
-import '../styles/yearView.css';
+import "../styles/YearView.css";
 
-const WEEKDAYS = ["П", "В", "С", "Ч", "П", "С", "В"];
+const MONTH_NAMES = [
+  "Январь",
+  "Февраль",
+  "Март",
+  "Апрель",
+  "Май",
+  "Июнь",
+  "Июль",
+  "Август",
+  "Сентябрь",
+  "Октябрь",
+  "Ноябрь",
+  "Декабрь",
+];
 
 interface YearViewProps {
   year: number;
@@ -16,39 +27,44 @@ export default function YearView({
   selectedKey,
   onSelect,
 }: YearViewProps) {
-  const months = Array.from({ length: 12 }, (_, i) =>
-    setMonth(startOfYear(new Date(year, 0, 1)), i),
-  );
-
   return (
     <div className="year-view">
-      {months.map((month) => (
-        <div key={format(month, "yyyy-MM")} className="mini-month">
-          <h4>{format(month, "LLLL", { locale: ru })}</h4>
-          <div className="mini-grid">
-            {WEEKDAYS.map((d, i) => (
-              <span key={i} className="mini-wd">
-                {d}
-              </span>
-            ))}
-            {getMonthGrid(month).map((day) => (
-              <button
-                key={day.key}
-                className={[
-                  "mini-day",
-                  !day.isCurrentMonth && "dimmed",
-                  day.key === selectedKey && "selected",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onClick={() => onSelect(day.key)}
-              >
-                {day.date.getDate()}
-              </button>
-            ))}
+      {Array.from({ length: 12 }, (_, i) => i).map((monthIndex) => {
+        const monthDate = new Date(year, monthIndex, 1);
+        const days = getMonthGrid(monthDate);
+
+        return (
+          <div key={monthIndex} className="mini-month">
+            <h4>{MONTH_NAMES[monthIndex]}</h4>
+            <div className="mini-grid">
+              {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((wd) => (
+                <div key={wd} className="mini-wd">
+                  {wd}
+                </div>
+              ))}
+              {days.map((day) => {
+                const isSelected = day.key === selectedKey;
+                return (
+                  <button
+                    key={day.key}
+                    className={[
+                      "mini-day",
+                      !day.isCurrentMonth && "dimmed",
+                      isSelected && "selected",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    onClick={() => onSelect(day.key)}
+                    aria-label={day.key}
+                  >
+                    {day.date.getDate()}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

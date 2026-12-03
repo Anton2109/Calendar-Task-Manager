@@ -2,38 +2,55 @@
   height: 100%;
   overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
   align-content: start;
+  padding-right: 4px;
 }
 
 .mini-month {
-  background: rgba(15, 15, 35, 0.85);
+  background: rgba(15, 15, 35, 0.9);
   border: 1px solid rgba(60, 60, 90, 0.4);
-  border-radius: 8px;
-  padding: 10px;
-  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  padding: 12px;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-month:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 243, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
 }
 
 .mini-month h4 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-family: "Orbitron", sans-serif;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #aaa;
+  font-size: 14px;
+  text-align: center;
 }
 
 .mini-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
+  flex: 1;
 }
 
 .mini-wd {
-  font-size: 11px;
+  font-size: 10px;
   color: #555;
   text-align: center;
   text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 0;
 }
 
 .mini-day {
@@ -45,7 +62,11 @@
   font-size: 12px;
   cursor: pointer;
   padding: 0;
-  transition: 0.2s;
+  transition: all 0.2s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mini-day:hover {
@@ -55,10 +76,26 @@
 
 .mini-day.dimmed {
   color: #333;
+  filter: brightness(0.5);
 }
 
 .mini-day.selected {
   background: #ff2a55;
   color: #fff;
   box-shadow: 0 0 12px rgba(255, 42, 85, 0.5);
+  border-radius: 4px;
+}
+
+.year-view::-webkit-scrollbar {
+  width: 10px;
+}
+
+.year-view::-webkit-scrollbar-track {
+  background: rgba(5, 5, 10, 0.8);
+}
+
+.year-view::-webkit-scrollbar-thumb {
+  background: #00f3ff;
+  border: 2px solid rgba(5, 5, 10, 0.8);
+  border-radius: 4px;
 }

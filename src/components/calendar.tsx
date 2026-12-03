@@ -3,12 +3,14 @@ import { addMonths, subMonths, format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { getMonthGrid } from "../utils/calendar";
 import '../styles/calendar.css';
+import type { Task } from "../interfaces/taskType";
 
 const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 interface CalendarProps {
   selectedKey: string;
   onSelect: (key: string) => void;
+  tasks: Task[];
 }
 
 export default function Calendar({ selectedKey, onSelect }: CalendarProps) {

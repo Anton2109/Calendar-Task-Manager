@@ -1,19 +1,19 @@
 import { useEffect, useState, useCallback } from "react";
-import type { ITask } from "../interfaces/task";
+import type { Task } from "../interfaces/taskType";
 
 const STORAGE_KEY = "tasks-storage";
 
-function loadTasks(): ITask[] {
+function loadTasks(): Task[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as ITask[]) : [];
+    return raw ? (JSON.parse(raw) as Task[]) : [];
   } catch {
     return [];
   }
 }
 
 export function useTasks() {
-  const [tasks, setTasks] = useState<ITask[]>(loadTasks);
+  const [tasks, setTasks] = useState<Task[]>(loadTasks);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
